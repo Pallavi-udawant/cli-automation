@@ -1,0 +1,10 @@
+commands:
+  - name: List Files
+    command: cmd
+    args: ["/C", "dir"]
+    timeout: 5
+
+  - name: Ping Google
+    command: ping
+    args: ["-n", "2", "google.com"]
+    timeout: 5
