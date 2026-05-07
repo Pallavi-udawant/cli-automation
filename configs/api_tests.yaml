@@ -1,0 +1,10 @@
+tests:
+  - name: Get Users
+    method: GET
+    url: https://jsonplaceholder.typicode.com/users
+    expected_status: 200
+
+  - name: Invalid API
+    method: GET
+    url: https://jsonplaceholder.typicode.com/invalid
+    expected_status: 200

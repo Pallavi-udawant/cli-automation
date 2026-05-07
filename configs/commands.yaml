@@ -8,3 +8,8 @@ commands:
     command: ping
     args: ["-n", "2", "google.com"]
     timeout: 5
+
+  - name: Wrong Command
+    command: abcxyz
+    args: []
+    timeout: 5
