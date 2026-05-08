@@ -5,6 +5,9 @@ import (
 
 	"go-automation-platform/internal/api"
 	"go-automation-platform/internal/config"
+	"go-automation-platform/internal/models"
+
+	"go-automation-platform/internal/reporter"
 
 	"github.com/spf13/cobra"
 )
@@ -23,9 +26,13 @@ var apiCmd = &cobra.Command{
 			return
 		}
 
+		var results []models.APIResult
+
 		for _, test := range tests {
 
 			result := api.RunAPITest(test)
+
+			results = append(results, result)
 
 			fmt.Println("--------------------------------")
 			fmt.Println("Test:", result.Name)
@@ -37,6 +44,27 @@ var apiCmd = &cobra.Command{
 				fmt.Println("Error:", result.Error)
 			}
 		}
+
+		// Generate Reports
+		err = reporter.GenerateJSONReport(
+			"reports/api_report.json",
+			results,
+		)
+
+		if err != nil {
+			fmt.Println("JSON report error:", err)
+		}
+
+		err = reporter.GenerateCSVReport(
+			"reports/api_report.csv",
+			results,
+		)
+
+		if err != nil {
+			fmt.Println("CSV report error:", err)
+		}
+
+		fmt.Println("\nReports generated successfully!")
 	},
 }
 
