@@ -9,6 +9,8 @@ import (
 
 	"go-automation-platform/internal/reporter"
 
+	"go-automation-platform/internal/logger"
+
 	"github.com/spf13/cobra"
 )
 
@@ -19,7 +21,7 @@ var apiCmd = &cobra.Command{
 	Short: "Run API automation tests",
 
 	Run: func(cmd *cobra.Command, args []string) {
-
+		logger.InfoLogger.Println("Starting API automation tests")
 		tests, err := config.LoadAPITests(apiFile)
 		if err != nil {
 			fmt.Println("Error:", err)
@@ -29,9 +31,14 @@ var apiCmd = &cobra.Command{
 		var results []models.APIResult
 
 		for _, test := range tests {
-
+			logger.InfoLogger.Println("Running test:", test.Name)
 			result := api.RunAPITest(test)
-
+			if !result.Success {
+				logger.ErrorLogger.Println(
+					"Test failed:",
+					result.Name,
+				)
+			}
 			results = append(results, result)
 
 			fmt.Println("--------------------------------")

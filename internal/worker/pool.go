@@ -11,6 +11,7 @@ import (
 
 func StartWorkerPool(
 	numWorkers int,
+	retryCount int,
 	commands []models.Command,
 ) []models.Result {
 

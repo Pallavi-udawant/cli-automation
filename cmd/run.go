@@ -6,11 +6,15 @@ import (
 	"go-automation-platform/internal/config"
 	"go-automation-platform/internal/worker"
 
+	"go-automation-platform/internal/env"
+
 	"github.com/spf13/cobra"
 )
 
 var file string
 var parallel bool
+var workers int
+var retries int
 
 var runCmd = &cobra.Command{
 	Use:   "run",
@@ -40,7 +44,15 @@ var runCmd = &cobra.Command{
 		// Parallel mode
 		fmt.Println("Running in parallel mode...")
 
-		results := worker.StartWorkerPool(3, commands)
+		if workers == 3 {
+			workers = env.GetInt("WORKER_COUNT", 3)
+		}
+
+		results := worker.StartWorkerPool(
+			workers,
+			retries,
+			commands,
+		)
 
 		for _, r := range results {
 			fmt.Println("--------------------------------")
@@ -73,5 +85,20 @@ func init() {
 		"Run commands in parallel",
 	)
 
+	runCmd.Flags().IntVarP(
+		&workers,
+		"workers",
+		"w",
+		3,
+		"Number of workers",
+	)
+
+	runCmd.Flags().IntVarP(
+		&retries,
+		"retry",
+		"r",
+		3,
+		"Retry attempts",
+	)
 	rootCmd.AddCommand(runCmd)
 }
